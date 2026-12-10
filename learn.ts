@@ -110,12 +110,24 @@ function bercheck(bear: Enemy) {
     }
 }
 
+function exit(){
+    if (choice === "exit") {
+        return true;
+    }
+}
+
 while (plyvar.hp > 0) {
     zomcheck(zombie);
     gobcheck(goblin);
     bercheck(bear);
+    exit();
+    
+    if (exit() === true) {
+        break
+    }
 
     if (plyvar.hp <= 0) {
+        plyvar.hp = "0"
         console.log(`Username:${plyvar.name} HP:0`);
         break;
     }

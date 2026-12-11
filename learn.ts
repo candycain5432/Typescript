@@ -60,7 +60,7 @@ if (plyvar.hp <= 0) {
     console.log(`Username:${plyvar.name} HP:0`);
 }
 
-console.log(`Username:${plyvar.name} HP:${plyvar.hp}`);
+
 
 function gobcheck(goblin: Enemy) {
     if (choice === "1") {
@@ -117,24 +117,27 @@ function exit(){
 }
 
 while (plyvar.hp > 0) {
-    zomcheck(zombie);
-    gobcheck(goblin);
-    bercheck(bear);
-    exit();
-    
-    if (exit() === true) {
-        break
-    }
 
-    if (plyvar.hp <= 0) {
-        plyvar.hp = "0"
-        console.log(`Username:${plyvar.name} HP:0`);
-        break;
-    }
 
     choice =
         prompt("Who do you want to attack? (1) Goblin (2) Zombie (3) Bear") ??
         "0";
+
+    if (exit() === true) {
+        break
+    }
+
+    zomcheck(zombie);
+    gobcheck(goblin);
+    bercheck(bear);
+    exit();
+
+    if (plyvar.hp <= 0) {
+        plyvar.hp = 0
+        console.log(`Username:${plyvar.name} HP:0`);
+        break;
+    }
+
 
     console.log(`Username:${plyvar.name} HP:${plyvar.hp}`);
 }

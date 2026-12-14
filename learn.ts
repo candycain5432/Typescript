@@ -47,8 +47,11 @@ const bear: Enemy = {
   },
 };
 
-const plyvar: Player = {
-  name: prompt("Enter your name:") ?? "Person",
+console.log("(1) Knight (2) Mage (3) Archer");
+const char = prompt("Choose your Charecter") ?? "0";
+
+const knight: Player = {
+  name: "Knight",
   hp: 100,
   status: "alive",
   killed: 0,
@@ -58,54 +61,147 @@ const plyvar: Player = {
   },
 };
 
-if (plyvar.hp <= 0) {
-  console.log(`Username:${plyvar.name} HP:0`);
+const mage: Player = {
+  name: "Mage",
+  hp: 100,
+  status: "alive",
+  killed: 0,
+  damage: 35,
+  attack(target: Enemy): void {
+    target.hp = target.hp - this.damage;
+  },
+};
+
+const archer: Player = {
+  name: "Archer",
+  hp: 100,
+  status: "alive",
+  killed: 0,
+  damage: 30,
+  attack(target: Enemy): void {
+    target.hp = target.hp - this.damage;
+  },
+};
+
+if (knight.hp <= 0) {
+  console.log(`Username:${knight.name} HP:0`);
 }
 
 function gobcheck(goblin: Enemy) {
   if (choice === "1") {
-    plyvar.attack(goblin);
+    if (char === "1") {
+      knight.attack(bear);
+    }
+    if (char === "2") {
+      mage.attack(bear);
+    }
+    if (char === "3") {
+      archer.attack(bear);
+    }
 
     if (goblin.hp <= 0) {
       console.log(`Goblin HP: 0`);
       console.log("GOBLIN DEFEATED");
       goblin.status = "dead";
-      plyvar.killed = plyvar.killed + 1;
+      if (char === "1") {
+        knight.killed = knight.killed + 1;
+      }
+      if (char === "2") {
+        mage.killed = mage.killed + 1;
+      }
+      if (char === "3") {
+        archer.killed - archer.killed + 1;
+      }
     } else {
       console.log(`Goblin HP: ${goblin.hp}`);
-      goblin.attack(plyvar);
+      if (char === "1") {
+        goblin.attack(knight);
+      }
+      if (char === "2") {
+        goblin.attack(mage);
+      }
+      if (char === "3") {
+        goblin.attack(archer);
+      }
     }
   }
 }
 
 function zomcheck(zombie: Enemy) {
   if (choice === "2") {
-    plyvar.attack(zombie);
-
+    if (char === "1") {
+      knight.attack(bear);
+    }
+    if (char === "2") {
+      mage.attack(bear);
+    }
+    if (char === "3") {
+      archer.attack(bear);
+    }
     if (zombie.hp <= 0) {
       console.log(`Zombie HP: 0`);
       console.log("ZOMBIE DEAFEATED");
       zombie.status = "dead";
-      plyvar.killed = plyvar.killed + 1;
+      if (char === "1") {
+        knight.killed = knight.killed + 1;
+      }
+      if (char === "2") {
+        mage.killed = mage.killed + 1;
+      }
+      if (char === "3") {
+        archer.killed - archer.killed + 1;
+      }
     } else {
       console.log(`Zombie HP: ${zombie.hp}`);
-      zombie.attack(plyvar);
+      if (char === "1") {
+        zombie.attack(knight);
+      }
+      if (char === "2") {
+        zombie.attack(mage);
+      }
+      if (char === "3") {
+        zombie.attack(archer);
+      }
     }
   }
 }
 
 function bercheck(bear: Enemy) {
   if (choice === "3") {
-    plyvar.attack(bear);
+    if (char === "1") {
+      knight.attack(bear);
+    }
+    if (char === "2") {
+      mage.attack(bear);
+    }
+    if (char === "3") {
+      archer.attack(bear);
+    }
 
     if (bear.hp < 0) {
       console.log(`Bear HP: 0`);
       console.log("BEAR DEFEATED");
       bear.status = "dead";
-      plyvar.killed = plyvar.killed + 1;
+      if (char === "1") {
+        knight.killed = knight.killed + 1;
+      }
+      if (char === "2") {
+        mage.killed = mage.killed + 1;
+      }
+      if (char === "3") {
+        archer.killed - archer.killed + 1;
+      }
     } else {
       console.log(`Bear HP: ${bear.hp}`);
-      bear.attack(plyvar);
+      if (char === "1") {
+        bear.attack(knight);
+      }
+      if (char === "2") {
+        bear.attack(mage);
+      }
+      if (char === "3") {
+        bear.attack(archer);
+      }
     }
   }
 }
@@ -119,11 +215,11 @@ function exit() {
 function endscreen() {
   console.log("");
   console.log("Game Over, RESULTS:");
-  console.log(`HP: ${plyvar.hp}`);
-  console.log(`Enemys killed: ${plyvar.killed}`);
+  console.log(`HP: ${knight.hp}`);
+  console.log(`Enemys killed: ${knight.killed}`);
 }
 
-while (plyvar.hp > 0) {
+while (knight.hp > 0) {
   choice =
     prompt("Who do you want to attack? (1) Goblin (2) Zombie (3) Bear") ?? "0";
 
@@ -137,11 +233,11 @@ while (plyvar.hp > 0) {
   bercheck(bear);
   exit();
 
-  if (plyvar.hp <= 0) {
-    plyvar.hp = 0;
+  if (knight.hp <= 0) {
+    knight.hp = 0;
     endscreen();
     break;
   }
 
-  console.log(`Username:${plyvar.name} HP:${plyvar.hp}`);
+  console.log(`Username:${knight.name} HP:${knight.hp}`);
 }

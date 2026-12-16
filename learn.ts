@@ -48,7 +48,7 @@ const bear: Enemy = {
 };
 
 console.log("(1) Knight (2) Mage (3) Archer");
-const char = prompt("Choose your Charecter") ?? "0";
+const char = prompt("Choose your Charecter:") ?? "0";
 
 const knight: Player = {
   name: "Knight",
@@ -86,6 +86,14 @@ const archer: Player = {
 if (knight.hp <= 0) {
   console.log(`Username:${knight.name} HP:0`);
 }
+
+function end() {
+  if (char === "0") {
+    throw new Error("ERROR PLEASE ENTER A WHOLE NUMBER 1-3");
+  }
+}
+
+end();
 
 function gobcheck(goblin: Enemy) {
   if (choice === "1") {

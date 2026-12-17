@@ -231,15 +231,20 @@ while (knight.hp > 0) {
   choice =
     prompt("Who do you want to attack? (1) Goblin (2) Zombie (3) Bear") ?? "0";
 
+  exit();
+
   if (exit() === true) {
     endscreen();
     break;
   }
 
+  if (choice === "0") {
+    throw new Error("ERROR Please enter a whole number ERROR");
+  }
+
   zomcheck(zombie);
   gobcheck(goblin);
   bercheck(bear);
-  exit();
 
   if (knight.hp <= 0) {
     knight.hp = 0;

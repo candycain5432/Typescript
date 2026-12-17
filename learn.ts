@@ -121,6 +121,7 @@ function gobcheck(goblin: Enemy) {
         archer.killed - archer.killed + 1;
       }
     } else {
+      console.log("");
       console.log(`Goblin HP: ${goblin.hp}`);
       if (char === "1") {
         goblin.attack(knight);
@@ -160,6 +161,7 @@ function zomcheck(zombie: Enemy) {
         archer.killed - archer.killed + 1;
       }
     } else {
+      console.log("");
       console.log(`Zombie HP: ${zombie.hp}`);
       if (char === "1") {
         zombie.attack(knight);
@@ -200,6 +202,7 @@ function bercheck(bear: Enemy) {
         archer.killed - archer.killed + 1;
       }
     } else {
+      console.log("");
       console.log(`Bear HP: ${bear.hp}`);
       if (char === "1") {
         bear.attack(knight);
@@ -228,6 +231,7 @@ function endscreen() {
 }
 
 while (knight.hp > 0) {
+  console.log("");
   choice =
     prompt("Who do you want to attack? (1) Goblin (2) Zombie (3) Bear") ?? "0";
 
